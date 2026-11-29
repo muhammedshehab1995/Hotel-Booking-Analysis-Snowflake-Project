@@ -32,7 +32,7 @@ The goal is to show the full lifecycle a data engineer owns in a real project:
 ## 🏗️ Architecture
 
 <p align="center">
-  <img src="assets/1795981536490_image.png" alt="Hotel Analytics Architecture" width="850"/>
+  <img src="Assets/Architecture%20Diagram.png" alt="Hotel Analytics Architecture" width="850"/>
 </p>
 
 | Layer | Table(s) | Responsibility |
@@ -47,19 +47,19 @@ The goal is to show the full lifecycle a data engineer owns in a real project:
 ## 🗂️ Repository Structure
 
 ```
-hotel-booking-analysis-snowflake/
-├── assets/
-│   └── 1795981536490_image.png   # Architecture diagram
-├── data/
-│   └── hotel_bookings_raw.csv    # Raw source data (2,000 bookings)
-├── sql/
-│   ├── 00_setup.sql              # Database, file format, stage
-│   ├── 01_bronze_layer.sql       # 🥉 Raw ingestion with COPY INTO
-│   ├── 02_silver_layer.sql       # 🥈 Profiling + cleaning + typed table
-│   └── 03_gold_layer.sql         # 🥇 Business aggregates
-├── dashboard/
-│   └── dashboard_queries.sql     # One query per Snowsight tile
-├── LICENSE                       # MIT
+Hotel-Booking-Analysis-Snowflake-Project/
+├── Assets/
+│   └── Architecture Diagram.png    # Architecture diagram
+├── Data/
+│   └── Hotel Bookings Raw.csv      # Raw source data (2,000 bookings)
+├── SQL/
+│   ├── 01 Setup.sql                # Database, file format, stage
+│   ├── 02 Bronze Layer.sql         # 🥉 Raw ingestion with COPY INTO
+│   ├── 03 Silver Layer.sql         # 🥈 Profiling + cleaning + typed table
+│   └── 04 Gold Layer.sql           # 🥇 Business aggregates
+├── Dashboard/
+│   └── Dashboard Queries.sql       # One query per Snowsight tile
+├── LICENSE                         # MIT
 └── README.md
 ```
 
@@ -67,7 +67,7 @@ hotel-booking-analysis-snowflake/
 
 ## 📄 Dataset
 
-`data/hotel_bookings_raw.csv` — **2,000 hotel bookings** with check-in dates from Nov 2024 to May 2026.
+`Data/Hotel Bookings Raw.csv` — **2,000 hotel bookings** with check-in dates from Nov 2024 to May 2026.
 
 | Column | Description |
 |---|---|
@@ -112,7 +112,7 @@ The file was **intentionally dirty** to simulate real-world source data.
 
 ## 📊 Dashboard (Snowsight)
 
-Built in **Snowsight** directly on the Gold tables. All tile queries are in [`dashboard/dashboard_queries.sql`](dashboard/dashboard_queries.sql).
+Built in **Snowsight** directly on the Gold tables. All tile queries are in [`Dashboard/Dashboard Queries.sql`](Dashboard/Dashboard%20Queries.sql).
 
 | Tile | Type | Question it answers |
 |---|---|---|
@@ -131,15 +131,15 @@ Built in **Snowsight** directly on the Gold tables. All tile queries are in [`da
 ## 🚀 How to Run It
 
 1. **Get a Snowflake account** — a [free trial](https://signup.snowflake.com/) is enough.
-2. **Run `sql/00_setup.sql`** — creates `HOTEL_DB`, the `FF_CSV` file format and the `STG_HOTEL_BOOKINGS` stage.
-3. **Upload the data** — in Snowsight open the stage and upload `data/hotel_bookings_raw.csv`
+2. **Run `SQL/01 Setup.sql`** — creates `HOTEL_DB`, the `FF_CSV` file format and the `STG_HOTEL_BOOKINGS` stage.
+3. **Upload the data** — in Snowsight open the stage and upload `Data/Hotel Bookings Raw.csv`
    (or use `PUT` from SnowSQL — the command is in the setup script).
 4. **Run the layers in order:**
    ```
-   sql/01_bronze_layer.sql   →   sql/02_silver_layer.sql   →   sql/03_gold_layer.sql
+   SQL/02 Bronze Layer.sql   →   SQL/03 Silver Layer.sql   →   SQL/04 Gold Layer.sql
    ```
 5. **Build the dashboard** — in Snowsight go to *Projects → Dashboards → + Dashboard*,
-   add a tile per query from `dashboard/dashboard_queries.sql` and choose the chart type noted in the comments.
+   add a tile per query from `Dashboard/Dashboard Queries.sql` and choose the chart type noted in the comments.
 
 ---
 
